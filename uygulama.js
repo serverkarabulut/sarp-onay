@@ -73,6 +73,10 @@ function kurulumEkrani() {
         cift = await Imza.anahtarUret();
         await depo("yaz", cift);
         if (navigator.storage && navigator.storage.persist) await navigator.storage.persist();
+      } else if (await eslesmisMi()) {
+        // Eşleşme bilgisayarda tamamlanmış ama sayfa erken kapanmışsa doğrudan listeye geç.
+        localStorage.setItem("kuruldu", "1");
+        return liste();
       }
       await gonder("/eslestir", { kod: kod.value.trim(), anahtar: await Imza.acikSatir(cift) });
       goster(el("div", { class: "kart" }, el("h1", {}, "Güvenlik kodunu karşılaştır"),
@@ -145,12 +149,17 @@ function onayEkrani(kayit, onay) {
   pin.focus();
 }
 
+async function listeIste() {
+  const zaman = Math.floor(Date.now() / 1000);
+  return gonder("/liste", { zaman, imza: await Imza.imzala(cift, `sarp-onay-liste\n${zaman}\n`) });
+}
+// Bilgisayar bu telefonun imzasını kabul ediyorsa eşleşme zaten tamamdır.
+const eslesmisMi = () => listeIste().then(() => true, () => false);
+
 async function liste() {
   goster(el("p", { class: "bos" }, "Yükleniyor..."));
   try {
-    const zaman = Math.floor(Date.now() / 1000);
-    const { istekler } = await gonder("/liste", { zaman,
-      imza: await Imza.imzala(cift, `sarp-onay-liste\n${zaman}\n`) });
+    const { istekler } = await listeIste();
     goster(el("h1", {}, istekler.length ? istekler.length + " bekleyen onay" : "Onaylar"),
       ...(istekler.length ? istekler.map(istekKarti) : [el("p", { class: "bos" }, "Bekleyen onay yok.")]),
       el("button", { class: "sade", onclick: liste }, "Yenile"));
