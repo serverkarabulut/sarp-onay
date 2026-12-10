@@ -1,0 +1,35 @@
+:root { --lacivert: #141E28; --pembe: #ED0275; --mavi: #0099DC; --sari: #FEAC12; --zemin: #F4F6F9; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--zemin); color: var(--lacivert); line-height: 1.5; }
+header { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: calc(10px + env(safe-area-inset-top)) 18px 10px; }
+header img { height: 44px; }
+header span { font-weight: 700; font-size: 18px; }
+.serit { display: flex; height: 4px; }
+.serit i { flex: 1; background: var(--mavi); }
+.serit i:nth-child(2) { background: var(--pembe); }
+.serit i:nth-child(3) { background: var(--sari); }
+.serit i:nth-child(4) { background: var(--lacivert); }
+main { max-width: 520px; margin: 0 auto; padding: 16px 14px calc(32px + env(safe-area-inset-bottom)); }
+h1 { font-size: 20px; margin: 4px 0 10px; }
+p { margin: 6px 0; }
+.kart { background: #fff; border-radius: 14px; padding: 16px; margin: 12px 0; box-shadow: 0 1px 4px rgba(20, 30, 40, .12); }
+.tur { display: inline-block; background: var(--lacivert); color: #fff; border-radius: 99px; padding: 3px 12px; font-size: 13px; font-weight: 600; }
+.musteri { font-size: 20px; font-weight: 700; margin-top: 8px; }
+dl { margin-top: 10px; }
+dt { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5B6676; margin-top: 10px; }
+dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.deger { border-left: 4px solid var(--mavi); padding-left: 10px; }
+.yeni { border-left-color: var(--pembe); font-weight: 600; }
+.risk { background: #FFF5E0; border-left: 4px solid var(--sari); border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+.dugmeler { display: flex; gap: 10px; margin-top: 16px; }
+button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; min-height: 50px; padding: 10px 18px; width: 100%; cursor: pointer; background: var(--lacivert); color: #fff; }
+button:disabled { opacity: .5; }
+.onayla { background: #1E7F4F; }
+.reddet { background: #fff; color: #B8005A; border: 2px solid #B8005A; }
+.sade { background: #fff; color: var(--lacivert); border: 1px solid #C9D2DD; }
+label { display: block; font-weight: 600; margin-top: 12px; }
+input { font: inherit; width: 100%; min-height: 48px; border: 1px solid #C9D2DD; border-radius: 10px; padding: 8px 12px; margin-top: 4px; background: #fff; }
+.kod { font-family: ui-monospace, Consolas, monospace; font-size: 15px; overflow-wrap: anywhere; background: var(--zemin); border-radius: 8px; padding: 10px; margin-top: 8px; }
+.uyari { color: #B8005A; font-weight: 600; margin-top: 10px; }
+.bos { text-align: center; color: #5B6676; padding: 32px 0; }
+.onay-kutusu { border: 2px solid var(--lacivert); }

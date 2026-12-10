@@ -1,0 +1,10 @@
+{
+  "name": "Sarp Onay",
+  "short_name": "Sarp Onay",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#141E28",
+  "lang": "tr",
+  "icons": [{ "src": "logo.png", "sizes": "any", "type": "image/png" }]
+}
